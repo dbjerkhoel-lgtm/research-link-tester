@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark">
+    <meta name="description" content="Check one research link, see desktop and phone screenshots, and copy a clear report of what a visitor sees.">
+    <title>Link tester · Research with evidence</title>
+    <link rel="stylesheet" href="/style.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <header class="masthead">
+      <div class="shell masthead-inner">
+        <a class="wordmark" href="/" aria-label="Link tester home"><span class="brand-mark" aria-hidden="true">◇</span> Link tester</a>
+        <span class="masthead-note">Research with evidence</span>
+      </div>
+    </header>
+    <main class="shell">
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">One link. A real browser.</p>
+        <h1 id="page-title">See where that link<br class="wide-break"> actually takes you.</h1>
+        <p class="lede">Words, screenshots, and where the link takes you. See what a visitor sees, then copy the report into your next research chat.</p>
+      </section>
+
+      <section class="test-card" aria-label="Test a link">
+        <form id="test-form">
+          <label for="url">Website address</label>
+          <div class="input-row">
+            <input id="url" name="url" type="text" inputmode="url" placeholder="https://example.com" required maxlength="2048" autocomplete="off" autocapitalize="none" spellcheck="false" aria-describedby="input-help">
+            <button id="test-button" class="primary" type="submit">Test link</button>
+          </div>
+          <p id="input-help" class="help">Paste one public website address. We open it in a real browser and check what appears on desktop and phone.</p>
+        </form>
+        <div id="progress" class="progress" hidden><span class="spinner" aria-hidden="true"></span><span>Checking desktop and phone views. This can take up to about two minutes.</span></div>
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+        <p id="error" class="error" role="alert" hidden></p>
+      </section>
+      <p class="privacy-note">No accounts. No saved reports. Results stay in this page.</p>
+
+      <section id="results" class="results" aria-label="Test results" hidden>
+        <div class="section-heading">
+          <div><p class="eyebrow">What the page shows</p><h2>Your link report</h2></div>
+          <span id="verdict" class="badge"></span>
+        </div>
+        <p id="overall-reason" class="overall-reason"></p>
+        <p id="run-meta" class="run-meta"></p>
+        <div id="flags" class="flags" hidden></div>
+        <div id="views" class="views"></div>
+        <section class="report-card" aria-labelledby="report-heading">
+          <div class="section-heading compact">
+            <div><h2 id="report-heading">One copy-paste report</h2><p class="help">Includes the check time, what was found, and the words on the page. Screenshots are shown above.</p></div>
+            <button id="copy-button" class="secondary" type="button">Copy report</button>
+          </div>
+          <label for="report" class="visually-hidden">Complete copyable report</label>
+          <textarea id="report" readonly rows="19" spellcheck="false" aria-describedby="copy-status"></textarea>
+          <p id="copy-status" class="copy-status" role="status" aria-live="polite"></p>
+        </section>
+        <details id="developer-details" class="developer-details">
+          <summary>Details for a developer</summary>
+          <pre id="developer-details-text" class="visible-text"></pre>
+        </details>
+      </section>
+    </main>
+    <footer class="shell footer">This is one visit to the page. Anything uncertain is marked “Needs a human look.”</footer>
+  </body>
+</html>
